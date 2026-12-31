@@ -1,0 +1,18 @@
+{
+  "warning": "These are search tokens only. A text match is not proof that a driver is loaded or compatible.",
+  "subsystems": {
+    "display": ["AppleMobileCLCD", "IOMobileFramebuffer"],
+    "touch": ["AppleMultitouchSPI"],
+    "camera": ["AppleH4Cam", "FigCapture"],
+    "wifi": ["AppleBCMWLAN", "BCM4330", "IO80211"],
+    "bluetooth": ["AppleH4Transport", "Bluetooth"],
+    "audio": ["AppleCS42L61", "mediaserverd"],
+    "cellular": ["AppleBaseband", "CommCenter", "MDM6610"],
+    "gps": ["locationd", "GPS"],
+    "motion_compass": ["AppleLIS331DLH", "L3G4200D", "AK8975"],
+    "light_proximity": ["ISL29003"],
+    "power": ["AppleD1881PMU", "AppleGasGauge"],
+    "dock_usb": ["AppleUSBDeviceMux"],
+    "buttons_haptics": ["AppleARMGPIO"]
+  }
+}
