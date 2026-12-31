@@ -1,0 +1,2 @@
+# Optional decoder used by translator/armv7-aot/analyze_macho.py
+capstone>=5.0,<6.0

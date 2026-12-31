@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.16)
+project(ios10s_compat C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+
+add_library(ios10s_compat STATIC src/feature_gate.c)
+target_include_directories(ios10s_compat PUBLIC include)
+target_compile_options(ios10s_compat PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
+enable_testing()
+add_executable(test_feature_gate tests/test_feature_gate.c)
+target_link_libraries(test_feature_gate PRIVATE ios10s_compat)
+target_compile_options(test_feature_gate PRIVATE -Wall -Wextra -Wpedantic -Werror)
+add_test(NAME feature_gate COMMAND test_feature_gate)

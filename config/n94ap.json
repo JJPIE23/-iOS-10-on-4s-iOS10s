@@ -1,0 +1,26 @@
+{
+  "project": "iOS10s",
+  "device": {
+    "product": "iPhone4,1",
+    "board": "n94ap",
+    "soc": "Apple A5",
+    "soc_family": "S5L8940",
+    "cpu": {"cores": 2, "microarchitecture": "ARM Cortex-A9", "isa": "ARMv7-A", "bits": 32},
+    "gpu": {"name": "PowerVR SGX543MP2", "graphics_api_target": "OpenGL ES 2.0"},
+    "ram_mb": 512,
+    "display": {"width": 960, "height": 640, "scale": 2, "pixel_format_target": "BGRA8888", "color_space_target": "sRGB"},
+    "connector": "30-pin dock"
+  },
+  "software": {
+    "kernel_baseline": "iOS 9.3.6 XNU for n94ap",
+    "userland_target": "stripped iOS 10",
+    "boot_research": "checkm8-a5",
+    "bootloader_hardware_notes": "Arduino + MAX3421E USB Host Shield; follow exact upstream A5 instructions"
+  },
+  "rules": {
+    "driver_names_are_verified": false,
+    "never_fake_success_for_unsupported_features": true,
+    "binary_translation_default_mode": "audit-only",
+    "do_not_flash_unverified_artifacts": true
+  }
+}

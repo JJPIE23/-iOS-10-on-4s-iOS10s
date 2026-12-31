@@ -1,0 +1,21 @@
+{
+  "total_physical_ram_mb": 512,
+  "allocations_mb": {
+    "kernel_and_drivers": 65,
+    "hardware_and_system_overhead": 55,
+    "pinned_working_set": 40,
+    "zram_pool_limit": 75,
+    "active_code_cache": 80,
+    "foreground_app_heap": 197
+  },
+  "code_cache_hot_region_mb": 20,
+  "page_size_bytes": 4096,
+  "prefetch_target_bytes": {"min": 65536, "max": 131072},
+  "policy_notes": [
+    "This is a planning budget, not measured free RAM.",
+    "The hot code region is included within active_code_cache and must not be double counted.",
+    "GPU carveouts, wired memory, DMA, page tables and fragmentation must be measured on hardware.",
+    "The ZRAM number is a maximum pool reservation, not a promise of compression ratio.",
+    "Page-sweeper A-bit behavior must be verified against the actual A5 MMU configuration."
+  ]
+}
