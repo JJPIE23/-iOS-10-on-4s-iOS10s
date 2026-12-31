@@ -15,7 +15,7 @@ jobs:
           python-version: "3.11"
       - name: Validate n94ap profile and memory budget
         run: python tools/validate_project.py
-      - name: Python inspector and memory tests
+      - name: Python inspector, firmware, IORegistry and memory tests
         run: |
           python -m unittest discover -s tools/kernel-inspector -v
           python -m unittest discover -s tools -p 'test_*.py' -v
