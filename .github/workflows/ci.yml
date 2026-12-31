@@ -13,9 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Validate n94ap profile and memory budget
+        run: python tools/validate_project.py
       - name: Python inspector and memory tests
         run: |
           python -m unittest discover -s tools/kernel-inspector -v
+          python -m unittest discover -s tools -p 'test_*.py' -v
           python -m unittest discover -s memory -p 'test_*.py' -v
       - name: Build and test compatibility API
         run: |
