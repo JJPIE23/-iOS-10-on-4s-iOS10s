@@ -27,7 +27,7 @@ def audit(dump: str, targets: dict[str, Any]) -> dict[str, Any]:
     return {
         "source_type": "plain-text IORegistry dump",
         "subsystems": results,
-        "warning": "Text matches are leads only; verify IOService class, provider chain, bundle ID, firmware version, and live behavior."
+        "warning": "A text match is not proof that a driver is loaded or working; verify IOService class, provider chain, bundle ID, firmware version, and live behavior."
     }
 
 def main() -> int:
