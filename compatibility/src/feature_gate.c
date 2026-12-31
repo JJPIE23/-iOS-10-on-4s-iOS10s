@@ -2,7 +2,7 @@
 #include <errno.h>
 
 static const ios10s_feature_info_t k_features[IOS10S_FEATURE_COUNT] = {
-    { IOS10S_FEATURE_OPENGL_ES2, IOS10S_CAPABILITY_NATIVE, 0, "ES 2.0 is the target API; verify the runtime driver." },
+    { IOS10S_FEATURE_OPENGL_ES2, IOS10S_CAPABILITY_UNKNOWN, ENOTSUP, "The GPU target supports ES 2.0; verify the native iOS 9.3.6 renderer before enabling." },
     { IOS10S_FEATURE_DISPLAY_P3, IOS10S_CAPABILITY_UNSUPPORTED, ENOTSUP, "The target display pipeline is limited to the project sRGB profile." },
     { IOS10S_FEATURE_NIGHT_SHIFT, IOS10S_CAPABILITY_UNSUPPORTED, ENOTSUP, "No compatible gamma-matrix implementation is defined." },
     { IOS10S_FEATURE_FORCE_TOUCH, IOS10S_CAPABILITY_UNSUPPORTED, ENOTSUP, "The iPhone 4S has no pressure-sensitive 3D Touch digitizer." },
