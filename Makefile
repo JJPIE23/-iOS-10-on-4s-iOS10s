@@ -1,9 +1,13 @@
-.PHONY: test python-test c-test clean
+.PHONY: test validate python-test c-test clean
 
-test: python-test c-test
+test: validate python-test c-test
+
+validate:
+	python3 tools/validate_project.py
 
 python-test:
 	python3 -m unittest discover -s tools/kernel-inspector -v
+	python3 -m unittest discover -s tools -p 'test_*.py' -v
 	python3 -m unittest discover -s memory -p 'test_*.py' -v
 
 c-test:
