@@ -57,6 +57,20 @@ python3 -m pip install -r requirements-dev.txt
 python3 translator/armv7-aot/analyze_macho.py path/to/executable --mode thumb
 ```
 
+Check an extracted IPSW BuildManifest for the n94ap board identity:
+
+```sh
+python3 tools/firmware_manifest.py path/to/BuildManifest.plist --require-board n94ap
+```
+
+Search an IORegistry text capture for proposed driver/service names:
+
+```sh
+python3 tools/ioreg_audit.py path/to/ioreg.txt --json
+```
+
+An IORegistry text match is a lead only, not proof of a loaded or functional driver.
+
 The inspector does not decrypt IMG4/IM4P containers, bypass signing, exploit a device, or fetch firmware. Supply an extracted Mach-O file. Keep personal backups and preserve a tested recovery path.
 
 ## Milestone 1
