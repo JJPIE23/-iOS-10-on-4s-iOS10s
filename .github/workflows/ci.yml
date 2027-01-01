@@ -20,7 +20,7 @@ jobs:
           python -m unittest discover -s tools/kernel-inspector -v
           python -m unittest discover -s tools -p 'test_*.py' -v
           python -m unittest discover -s memory -p 'test_*.py' -v
-      - name: Build and test compatibility API
+      - name: Check firmware intake shell syntax\n        run: bash -n tools/firmware-intake.sh\n      - name: Build and test compatibility API
         run: |
           cmake -S compatibility -B build/compatibility -DCMAKE_BUILD_TYPE=Release
           cmake --build build/compatibility --parallel
