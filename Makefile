@@ -1,4 +1,4 @@
-.PHONY: test validate python-test c-test clean
+.PHONY: test validate python-test c-test firmware-audit firmware-intake clean
 
 test: validate python-test c-test
 
