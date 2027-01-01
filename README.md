@@ -69,7 +69,13 @@ Search an IORegistry text capture for proposed driver/service names:
 python3 tools/ioreg_audit.py path/to/ioreg.txt --json
 ```
 
-An IORegistry text match is a lead only, not proof of a loaded or functional driver.
+Audit an iOS 9.3.6 n94ap base IPSW against an iOS 10 donor IPSW:
+
+```sh
+python3 tools/ipsw_audit.py --base firmware/iOS_9.3.6_n94ap.ipsw --donor firmware/iOS_10_donor.ipsw --json
+```
+
+The audit reads ZIP and BuildManifest metadata only. It does not decrypt IMG4, extract/rebuild DMGs, patch binaries, or create a bootable IPSW. The hybrid design keeps the 9.3.6 n94ap boot/kernel/driver baseline; the iOS 10 IPSW is only a donor source for individually audited userland components. An IORegistry text match is a lead only, not proof of a loaded or functional driver.
 
 The inspector does not decrypt IMG4/IM4P containers, bypass signing, exploit a device, or fetch firmware. Supply an extracted Mach-O file. Keep personal backups and preserve a tested recovery path.
 
