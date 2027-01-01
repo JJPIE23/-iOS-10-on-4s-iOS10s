@@ -13,6 +13,15 @@
 - [ ] Build compatibility API and pass host tests.
 - [ ] Establish repeatable boot/recovery tests before userland modifications.
 
+## Firmware input and hybrid staging gate
+
+- [ ] Acquire legally obtained iOS 9.3.6 (13G37) iPhone4,1/n94ap base IPSW.
+- [ ] Acquire a suitable iOS 10 donor IPSW; expect it not to contain an n94ap restore identity because iOS 10 dropped A5 devices.
+- [ ] Run `tools/ipsw_audit.py` and save the JSON report outside Git if it contains local paths.
+- [ ] Verify donor Mach-O slices are suitable for ARMv7/A5 after instruction-level audit.
+- [ ] Do not spoof the donor BuildIdentity to n94ap; use the n94ap base restore identity and retain its boot/kernel/driver components.
+- [ ] Build a dependency-resolved userland overlay only after root filesystem extraction and ABI analysis exist.
+
 ## Milestone 2 — Executable and ABI inventory
 
 - [ ] Inventory Mach-O architectures, load commands, linked libraries, and symbols.
