@@ -77,6 +77,20 @@ python3 tools/ipsw_audit.py --base firmware/iOS_9.3.6_n94ap.ipsw --donor firmwar
 
 The audit reads ZIP and BuildManifest metadata only. It does not decrypt IMG4, extract/rebuild DMGs, patch binaries, or create a bootable IPSW. The hybrid design keeps the 9.3.6 n94ap boot/kernel/driver baseline; the iOS 10 IPSW is only a donor source for individually audited userland components. An IORegistry text match is a lead only, not proof of a loaded or functional driver.
 
+For repeatable firmware intake with the upstream `ipsw` CLI:
+
+```sh
+make firmware-audit BASE_IPSW=firmware-inputs/base.ipsw DONOR_IPSW=firmware-inputs/donor.ipsw
+
+make firmware-intake \
+  BASE_IPSW=firmware-inputs/base.ipsw \
+  DONOR_IPSW=firmware-inputs/donor.ipsw \
+  OUTPUT_DIR=staging/firmware-intake
+```
+
+See [docs/FIRMWARE-PATCHING.md](docs/FIRMWARE-PATCHING.md) and [docs/FIRMWARE-INTAKE.md](docs/FIRMWARE-INTAKE.md). These tools preflight and extract research artifacts; they do not build a bootable hybrid IPSW.
+
+
 The inspector does not decrypt IMG4/IM4P containers, bypass signing, exploit a device, or fetch firmware. Supply an extracted Mach-O file. Keep personal backups and preserve a tested recovery path.
 
 ## Milestone 1
