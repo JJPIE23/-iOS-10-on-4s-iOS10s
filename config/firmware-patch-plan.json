@@ -1,0 +1,52 @@
+{
+  "project": "iOS10s",
+  "schema_version": 1,
+  "target": {
+    "product": "iPhone4,1",
+    "board": "n94ap",
+    "base_ios": "9.3.6",
+    "base_build": "13G37",
+    "kernel_policy": "preserve native target kernel and drivers"
+  },
+  "donor": {
+    "ios_major": 10,
+    "purpose": "selectively source userland components for compatibility research",
+    "must_contain_target_board_identity": false,
+    "must_be_a_32_bit_donor": "to be confirmed by Mach-O inventory"
+  },
+  "patch_policy": {
+    "default": "audit-only",
+    "never_modify_original_ipsw": true,
+    "never_flash_from_pipeline": true,
+    "require_sha256_for_every_input": true,
+    "require_exact_file_path_and_hash_for_every_binary_patch": true,
+    "reject_unknown_or_ambiguous_patch_targets": true,
+    "preserve_original_boot_components": true,
+    "preserve_native_n94ap_kernel_and_drivers": true
+  },
+  "stages": [
+    "audit-base-and-donor-ipsw",
+    "extract-and-hash-input-components",
+    "inventory-mach-o-architectures-and-dependencies",
+    "inventory-dyld-shared-cache-and-private-framework-abi",
+    "create-explicit-userland-copy-and-patch-manifest",
+    "apply-reviewed-file-level-changes-to-staging-directory",
+    "rebuild-and-validate-filesystem-image",
+    "validate-boot-chain-and-restore-metadata",
+    "device-test-with-recovery-path"
+  ],
+  "implemented_stages": [
+    "audit-base-and-donor-ipsw"
+  ],
+  "not_implemented": [
+    "IMG4 decryption",
+    "kernelcache extraction/decryption",
+    "DMG filesystem extraction and rebuild",
+    "dyld shared cache rewriting",
+    "Mach-O binary rewriting",
+    "iOS code-signature and trust-cache compatibility",
+    "launchd and SpringBoard compatibility",
+    "boot-chain assembly",
+    "restore image generation"
+  ]
+}
