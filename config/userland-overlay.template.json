@@ -1,0 +1,7 @@
+{
+  "project": "iOS10s",
+  "target_board": "n94ap",
+  "donor_build": "FILL_AFTER_IPSW_AUDIT",
+  "base_build": "13G37",
+  "operations": []
+}
