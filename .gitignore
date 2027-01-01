@@ -18,3 +18,7 @@ dist/
 *.kernelcache
 *.plist
 .DS_Store
+
+# Local firmware inputs and staging (never commit proprietary IPSWs/DMGs)
+firmware-inputs/
+staging/
